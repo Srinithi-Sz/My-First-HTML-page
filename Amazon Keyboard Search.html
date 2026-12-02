@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Keyword Search</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            width: 90%;
+            max-width: 420px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #232f3e;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff9900;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ff9900;
+            color: #232f3e;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e68a00;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 22px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Amazon Search</h1>
+
+        <p>Enter a keyword to explore products on Amazon.</p>
+
+        <form id="form1">
+
+            <input
+                type="text"
+                id="keyword"
+                placeholder="Enter your keyword..."
+            >
+
+            <button type="submit">Search on Amazon</button>
+
+        </form>
+
+        <div class="footer">
+            Simple HTML Mini Project
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById("form1").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let keyword = document.getElementById("keyword").value.trim();
+
+            if (keyword === "") {
+                alert("Please enter a keyword!");
+                return;
+            }
+
+            let url = "https://www.amazon.in/s?k=" + encodeURIComponent(keyword);
+
+            window.location.href = url;
+
+        });
+    </script>
+
+</body>
+</html>
